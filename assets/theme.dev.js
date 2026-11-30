@@ -6407,6 +6407,8 @@
         cellSelector: selectors$8.slide,
         wrapAround: true,
         percentPosition: false,
+        // Height comes from CSS: measured on a card that is still hidden (load more), it would stick at 0.
+        setGallerySize: false,
         watchCSS: true,
         draggable: false,
         prevNextButtons: true,
