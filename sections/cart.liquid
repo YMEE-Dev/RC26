@@ -216,9 +216,11 @@
             {%- assign animation_delay = animation_delay | plus: animation_delay_increment -%}
           </div>
 
-          <em class="cart__note legal text-right">
-            {{- 'cart.general.subtotal_note' | t -}}
-          </em>
+          {% comment %}
+            <em class="cart__note legal text-right">
+              {{- 'cart.general.subtotal_note' | t -}}
+            </em>
+          {% endcomment %}
 
           <collapsible-elements single="true">
             {%- for block in section.blocks -%}

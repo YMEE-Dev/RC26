@@ -36,6 +36,19 @@
     }
   };
 
+  const createRevealButton = (source, text) => {
+    const button = document.createElement("button");
+    const label = document.createElement("span");
+
+    button.type = "button";
+    button.className = source.className;
+    button.setAttribute("data-load-more-button", "");
+    label.textContent = text;
+    button.append(label);
+
+    return button;
+  };
+
   const fetchNextPage = async (button, pagination, grid, step) => {
     const label = button.querySelector("span") || button;
     const originalText = label.textContent;
@@ -63,6 +76,18 @@
 
       if (nextPagination) {
         pagination.innerHTML = nextPagination.innerHTML;
+
+        /* the last page renders no button, but cards carried over from earlier pages are still held back */
+        if (step > 0 && !pagination.querySelector(selectors.button) && grid.querySelector(selectors.overflow)) {
+          const count = pagination.querySelector("[data-load-more-count]");
+          const revealButton = createRevealButton(button, originalText);
+
+          if (count) {
+            count.after(revealButton);
+          } else {
+            pagination.prepend(revealButton);
+          }
+        }
       } else if (step > 0 && grid.querySelector(selectors.overflow)) {
         pagination.querySelector(selectors.button)?.removeAttribute("href");
       } else {
