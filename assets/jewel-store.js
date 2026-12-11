@@ -55,9 +55,19 @@
   function loadViewer() {
     if (!viewerReady) {
       if (window.__nativeFetch) window.fetch = window.__nativeFetch;
+      // Shopify's CDN minifier rewrites import() into require(), so load it as a module tag
       viewerReady = customElements.get('jewel-viewer')
         ? Promise.resolve()
-        : import(VIEWER_URL);
+        : new Promise(function (resolve, reject) {
+            var s = document.createElement('script');
+            s.type = 'module';
+            s.src = VIEWER_URL;
+            s.onerror = function () {
+              reject(new Error('Could not load ' + VIEWER_URL));
+            };
+            document.head.appendChild(s);
+            customElements.whenDefined('jewel-viewer').then(resolve);
+          });
     }
     return viewerReady;
   }
