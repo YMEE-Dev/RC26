@@ -1905,14 +1905,15 @@
 
                     // Disable WebGI canvas pointer events during carousel drag to prevent
                     // the 3D orbit controls from fighting Embla and causing lag
+                    // jewel-viewer keeps its canvas in a shadow root, so target the host element
                     embla.on('pointerDown', function () {
-                      var webgiCanvases = carouselEl.querySelectorAll('.webgi-container canvas');
+                      var webgiCanvases = carouselEl.querySelectorAll('.webgi-container canvas, .webgi-container jewel-viewer');
                       webgiCanvases.forEach(function (c) {
                         c.style.pointerEvents = 'none';
                       });
                     });
                     embla.on('pointerUp', function () {
-                      var webgiCanvases = carouselEl.querySelectorAll('.webgi-container canvas');
+                      var webgiCanvases = carouselEl.querySelectorAll('.webgi-container canvas, .webgi-container jewel-viewer');
                       webgiCanvases.forEach(function (c) {
                         c.style.pointerEvents = '';
                       });

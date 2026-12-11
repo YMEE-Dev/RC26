@@ -805,7 +805,7 @@
     {%- endif -%}
     {%- comment -%}Capture native fetch before app-embed scripts (e.g. shop_events_listener) monkey-patch window.fetch{%- endcomment -%}
     <script>window.__nativeFetch = window.fetch.bind(window);</script>
-    <script src="{{ 'webgi-loader.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'jewel-store.js' | asset_url }}" data-viewer="{{ 'jewel-viewer.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
 {%- endif -%}
 {%- if template.name == 'product' or template.name == 'collection' or template.name == 'index' or template.suffix == 'concierge' -%}
