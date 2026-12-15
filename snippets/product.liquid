@@ -1657,6 +1657,8 @@
 
                         var target = event && event.target;
                         if (!target || !target.closest) return true;
+                        // Touch drags on the 3D model rotate it (as with WebGI); its edge zones still swipe
+                        if (target.closest('jewel-viewer')) return false;
                         var isTouch = false;
                         try {
                           isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
