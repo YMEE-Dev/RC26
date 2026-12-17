@@ -5,6 +5,12 @@
   const COUNTRY_REDIRECT_CLOSE_EVENT = "theme:country-redirect:closed";
   // Popup hierarchy: cookie banner at once, geolocation popups at 5s, newsletter float at 15s.
   const COUNTRY_REDIRECT_OPEN_DELAY_MS = 5000;
+  const SKIPPED_PARAMS = ["preview_theme_id", "_ab", "_fd", "_sc", "pb", "oseid"];
+  const FALLBACK_CAMPAIGN_PARAMS = {
+    utm_source: "robertocoin.com",
+    utm_medium: "referral",
+    utm_campaign: "country_redirect",
+  };
 
   class HeadCountryRedirect extends HTMLElement {
     connectedCallback() {
@@ -369,11 +375,37 @@
       this.announceOpened();
     }
 
+    buildDestinationUrl() {
+      const destination = new URL(this.matchedRule.url.toString());
+      const currentParams = new URLSearchParams(window.location.search);
+
+      SKIPPED_PARAMS.forEach((name) => currentParams.delete(name));
+
+      const carried = new Set();
+      currentParams.forEach((value, name) => {
+        if (!carried.has(name)) {
+          carried.add(name);
+          destination.searchParams.delete(name);
+        }
+        destination.searchParams.append(name, value);
+      });
+
+      const hasUtm = [...currentParams.keys()].some((name) => name.toLowerCase().startsWith("utm_"));
+
+      if (!hasUtm) {
+        Object.entries(FALLBACK_CAMPAIGN_PARAMS).forEach(([name, value]) => {
+          if (!destination.searchParams.has(name)) destination.searchParams.set(name, value);
+        });
+      }
+
+      return destination.toString();
+    }
+
     redirectNow() {
       if (this.hasRedirected || !this.matchedRule?.url) return;
 
       this.hasRedirected = true;
-      window.location.assign(this.matchedRule.url.toString());
+      window.location.assign(this.buildDestinationUrl());
     }
 
     close() {
