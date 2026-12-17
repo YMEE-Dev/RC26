@@ -5,20 +5,6 @@
   const COUNTRY_REDIRECT_CLOSE_EVENT = "theme:country-redirect:closed";
   // Popup hierarchy: cookie banner at once, geolocation popups at 5s, newsletter float at 15s.
   const COUNTRY_REDIRECT_OPEN_DELAY_MS = 5000;
-  const CLICK_ID_PARAMS = [
-    "gclid",
-    "gbraid",
-    "wbraid",
-    "dclid",
-    "gclsrc",
-    "fbclid",
-    "msclkid",
-    "ttclid",
-    "twclid",
-    "li_fat_id",
-    "epik",
-    "_kx",
-  ];
   const SKIPPED_PARAMS = ["preview_theme_id", "_ab", "_fd", "_sc", "pb", "oseid"];
   const FALLBACK_CAMPAIGN_PARAMS = {
     utm_source: "robertocoin.com",
@@ -404,12 +390,9 @@
         destination.searchParams.append(name, value);
       });
 
-      const hasCampaign = [...currentParams.keys()].some((name) => {
-        const key = name.toLowerCase();
-        return key.startsWith("utm_") || CLICK_ID_PARAMS.includes(key);
-      });
+      const hasUtm = [...currentParams.keys()].some((name) => name.toLowerCase().startsWith("utm_"));
 
-      if (!hasCampaign) {
+      if (!hasUtm) {
         Object.entries(FALLBACK_CAMPAIGN_PARAMS).forEach(([name, value]) => {
           if (!destination.searchParams.has(name)) destination.searchParams.set(name, value);
         });
